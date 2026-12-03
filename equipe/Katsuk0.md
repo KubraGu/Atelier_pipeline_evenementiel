@@ -1,17 +1,17 @@
-# Fiche individuelle — @<login>
+# Fiche individuelle — @Katsuk0
 
 > Copiez ce fichier en `equipe/<votre-login>.md` (séquence 0) et complétez-le au fil de l'atelier.
 > Cette fiche compte dans votre note individuelle : soyez précis et honnête.
 
 ## Rôle(s)
 
-<!-- API / Worker / Plateforme / CI & Ops -->
+API
 
 ## Ce que j'ai livré
 
 | PR | Titre | Issue fermée |
 |---|---|---|
-| #  | | # |
+| #  |ajout du fichier William et du rôle API | # |
 
 ## Les reviews que j'ai faites
 
