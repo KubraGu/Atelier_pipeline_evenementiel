@@ -8,7 +8,7 @@
 |---|---|---|
 | @Katsuk0 | API | LY William |
 | @LOGIN_WORKER | Worker | <nom prénom> |
-| @LOGIN_INFRA | Plateforme | <nom prénom> |
+| @mbeouche28-rgb | Plateforme | BEOUCHE Mohammed |
 | @LOGIN_OPS | CI & Ops | <nom prénom> |
 
 <!--
