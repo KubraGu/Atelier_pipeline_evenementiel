@@ -6,9 +6,9 @@
 
 | Login GitHub | Rôle(s) | Prénom Nom |
 |---|---|---|
-| @LOGIN_API | API | <nom prénom> |
+| @Katsuk0 | API | LY William |
 | @KubraGu | Worker | Abur Kubra |
-| @LOGIN_INFRA | Plateforme | <nom prénom> |
+| @mbeouche28-rgb | Plateforme | BEOUCHE Mohammed |
 | @LOGIN_OPS | CI & Ops | <nom prénom> |
 
 <!--
