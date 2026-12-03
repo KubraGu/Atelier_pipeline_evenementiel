@@ -50,21 +50,16 @@
 | `sha256` | S | Worker | empreinte SHA-256 hexadécimale, si `DONE` |
 | `error` | S | Worker | si `FAILED` : cause de l'échec (contient « introuvable » si le fichier S3 est absent) |
 
-<!-- À vérifier (API + Worker) : le worker fait un put_item qui remplace tout l'item.
-     Sans précaution, `submitted_at` écrit par l'API disparaît. Choisir : le worker
-     recopie `submitted_at` depuis le message SQS, ou utilise update_item. -->
+L'API crée l'item avec `put_item`. Le worker le complète avec `update_item` (`SET`) : il ne remplace jamais l'item entier, pour conserver `submitted_at` écrit par l'API.
 
 ## API HTTP (port 8000)
 
 | Route | Requête | Réponses |
 |---|---|---|
-| `POST /upload` | `multipart/form-data`, champ `file` (10 Mo max) | `202 {"job_id": "<uuid>"}` · `400 {"error": "champ multipart 'file' manquant"}` · `413` si fichier > 10 Mo |
+| `POST /upload` | `multipart/form-data`, champ `file` (10 Mo max) | `202 {"job_id": "<uuid>"}` · `400 {"error": "champ multipart 'file' manquant"}` · `413` si fichier > 10 Mo (réponse par défaut de Flask) |
 | `GET /status/<job_id>` | – | `200` + item DynamoDB en JSON (nombres en entiers) · `404 {"error": "…"}` si job inconnu |
 | `GET /healthz` | – | `200 {"status": "ok", "version": "<APP_VERSION>"}` · `503 {"status": "error"}` si Floci injoignable |
 | `GET /metrics` | – | `200`, format texte Prometheus |
-
-<!-- À vérifier (API) : le 413 n'est couvert par aucun test, c'est le comportement par défaut
-     de Flask avec MAX_CONTENT_LENGTH. Garder tel quel ou renvoyer un JSON {"error": …} ? -->
 
 ## Gestion des erreurs du worker
 
@@ -80,10 +75,8 @@ Le worker ne plante jamais à cause d'un message. Il lit la queue en long pollin
 
 | Service | Port | Métriques |
 |---|---|---|
-| API | `8000` (`/metrics`) | `uploads_total` (Counter) · `http_requests_total` (Counter, labels `route` et `code`) · `upload_bytes` (Histogram, buckets de 100 o à 10 Mo) |
+| API | `8000` (`/metrics`) | `uploads_total` (Counter) · `http_requests_total` (Counter, labels `route` et `code`) · `upload_bytes` (Histogram, buckets en octets : `100, 1000, 10000, 100000, 1000000, 10000000`) |
 | Worker | `9100` (`/metrics`) | `jobs_processed_total` (Counter) · `jobs_failed_total` (Counter) · `job_processing_seconds` (Histogram) |
-
-<!-- À définir (API + CI & Ops) : valeurs exactes des buckets de `upload_bytes`, utiles pour le dashboard Grafana. -->
 
 ## Configuration commune
 
