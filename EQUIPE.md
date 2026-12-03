@@ -2,12 +2,12 @@
 
 **Nom de l'équipe** : <nom de l'équipe>
 
-**Dépôt** : https://github.com/<owner>/<repo>
+**Dépôt** : https://github.com/KubraGu/Atelier_pipeline_evenementiel
 
 | Login GitHub | Rôle(s) | Prénom Nom |
 |---|---|---|
 | @LOGIN_API | API | <nom prénom> |
-| @LOGIN_WORKER | Worker | <nom prénom> |
+| @KubraGu | Worker | Abur Kubra |
 | @LOGIN_INFRA | Plateforme | <nom prénom> |
 | @LOGIN_OPS | CI & Ops | <nom prénom> |
 

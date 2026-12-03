@@ -5,13 +5,12 @@
 
 ## Rôle(s)
 Worker
-<!-- API / Worker / Plateforme / CI & Ops -->
 
 ## Ce que j'ai livré
 
 | PR | Titre | Issue fermée |
 |---|---|---|
-| #  | | # |
+| #  |ajout du fichier Kubra et du role Worker |  |
 
 ## Les reviews que j'ai faites
 
