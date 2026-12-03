@@ -17,7 +17,7 @@ API
 
 | PR relue | Ce que j'ai vérifié / proposé |
 |---|---|
-| #  | |
+| #  |Review add login pour Worker et Platforme |
 
 ## Une difficulté rencontrée et comment je l'ai résolue
 
